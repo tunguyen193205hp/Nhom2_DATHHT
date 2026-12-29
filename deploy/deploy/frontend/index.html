@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content="Khám phá và tìm kiếm sản phẩm công nghệ tại TechLife." />
+    <title>TechLife — Công nghệ cho mọi nhà</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body><div style="text-align:center;padding:8px;color:white;background:#242044">Đồ án Nhóm 2 · Thanh toán mô phỏng. Chỉ nhập dữ liệu thử nghiệm.</div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="TechLife - Trang chủ">
+        <span class="brand-mark">T</span>
+        <span>TechLife</span>
+      </a>
+      <form class="header-search" id="quick-search">
+        <label class="sr-only" for="quick-query">Tìm sản phẩm</label>
+        <input id="quick-query" name="q" type="search" placeholder="Bạn đang tìm sản phẩm nào?" />
+        <button type="submit" aria-label="Tìm kiếm">⌕</button>
+      </form>
+      <nav class="header-actions" aria-label="Tài khoản và giỏ hàng">
+        <button class="text-button account-button" id="account-button" type="button">Đăng nhập</button>
+        <button class="text-button orders-button" id="orders-button" type="button">Đơn hàng</button>
+        <button class="cart-button" id="cart-button" type="button">
+          <span aria-hidden="true">▱</span> Giỏ hàng <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CÔNG NGHỆ CHO CUỘC SỐNG</p>
+          <h1>Nâng cấp trải nghiệm<br />mỗi ngày.</h1>
+          <p class="hero-description">Khám phá thiết bị công nghệ phù hợp với bạn, dễ dàng hơn bao giờ hết.</p>
+          <a class="primary-button hero-link" href="#products">Khám phá sản phẩm <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-device">✦</div>
+          <span class="hero-spark spark-one">✳</span>
+          <span class="hero-spark spark-two">✦</span>
+          <span class="hero-caption">TECH<br />FOR YOU</span>
+        </div>
+        <div class="hero-index"><span>01</span> / 03</div>
+      </section>
+
+      <section class="benefits" aria-label="Thông tin mua sắm">
+        <div><span class="benefit-icon">✦</span><span><strong>Sản phẩm chính hãng</strong><small>Thông tin rõ ràng</small></span></div>
+        <div><span class="benefit-icon">⌕</span><span><strong>Tìm kiếm dễ dàng</strong><small>Lọc theo nhu cầu</small></span></div>
+        <div><span class="benefit-icon">♡</span><span><strong>Giỏ hàng tiện lợi</strong><small>Lưu ngay trên thiết bị</small></span></div>
+      </section>
+
+      <section class="catalog" id="products">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DANH MỤC CỬA HÀNG</p>
+            <h2>Sản phẩm nổi bật</h2>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <form class="filters" id="filter-form">
+          <label class="filter-search">
+            <span>Từ khóa</span>
+            <input id="filter-query" name="q" type="search" placeholder="Tên sản phẩm..." />
+          </label>
+          <label>
+            <span>Thương hiệu</span>
+            <input id="filter-brand" name="brand" type="text" placeholder="Ví dụ: Apple" />
+          </label>
+          <label>
+            <span>Giá từ</span>
+            <input id="filter-min" name="minPrice" type="number" min="0" placeholder="0 ₫" />
+          </label>
+          <label>
+            <span>Đến</span>
+            <input id="filter-max" name="maxPrice" type="number" min="0" placeholder="Không giới hạn" />
+          </label>
+          <button class="primary-button filter-submit" type="submit">Lọc sản phẩm</button>
+          <button class="reset-button" id="reset-filters" type="button">Xóa lọc</button>
+        </form>
+
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <div class="loading-state"><span class="spinner"></span> Đang tải sản phẩm...</div>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="Phân trang sản phẩm"></nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/"><span class="brand-mark">D</span><span>DoCongNghe</span></a>
+      <p>Trải nghiệm công nghệ theo cách của bạn.</p>
+      <span>© 2026 DoCongNghe</span>
+    </footer>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="modal" id="auth-dialog" aria-labelledby="auth-title">
+      <button class="modal-close" type="button" data-close="auth-dialog" aria-label="Đóng">×</button>
+      <div class="modal-kicker">TÀI KHOẢN DOCONGNGHE</div>
+      <h2 id="auth-title">Chào mừng trở lại</h2>
+      <p class="modal-description" id="auth-description">Đăng nhập để tiếp tục trải nghiệm mua sắm.</p>
+      <form class="auth-form" id="auth-form"></form>
+      <p class="auth-switch" id="auth-switch"></p>
+    </dialog>
+
+    <dialog class="modal detail-modal" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="modal-close" type="button" data-close="detail-dialog" aria-label="Đóng">×</button>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <dialog class="modal cart-modal" id="cart-dialog" aria-labelledby="cart-title">
+      <button class="modal-close" type="button" data-close="cart-dialog" aria-label="Đóng">×</button>
+      <div class="modal-kicker">GIỎ HÀNG CỦA BẠN</div>
+      <h2 id="cart-title">Sản phẩm đã chọn</h2>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary" id="cart-summary"></div>
+      <p class="checkout-note">Thanh toán được mô phỏng trong hệ thống, không trừ tiền thật.</p>
+      <button class="primary-button checkout-start" id="checkout-start" type="button">Tiến hành thanh toán</button>
+    </dialog>
+
+    <dialog class="modal checkout-modal" id="checkout-dialog" aria-labelledby="checkout-title">
+      <button class="modal-close" type="button" data-close="checkout-dialog" aria-label="Đóng">×</button>
+      <div class="modal-kicker">HOÀN TẤT ĐƠN HÀNG</div>
+      <h2 id="checkout-title">Thông tin nhận hàng</h2>
+      <p class="modal-description">Chọn phương thức thanh toán ảo và xác nhận đơn hàng.</p>
+      <div class="checkout-total" id="checkout-total"></div>
+      <div class="credit-hint" id="credit-hint" aria-live="polite">Đang kiểm tra hạn mức ví...</div>
+      <form class="checkout-form" id="checkout-form">
+        <label>Địa chỉ nhận hàng
+          <input name="shippingAddress" autocomplete="street-address" minlength="5" maxlength="255" required placeholder="Số nhà, đường, quận/huyện, tỉnh/thành" />
+        </label>
+        <label>Số điện thoại nhận hàng
+          <input name="shippingPhone" type="tel" inputmode="numeric" autocomplete="tel" pattern="0[0-9]{9}" required placeholder="0912345678" />
+        </label>
+        <label>Phương thức thanh toán
+          <select name="paymentMethod" id="payment-method" required>
+            <option value="pay_later">Ví trả sau — thanh toán sau 30 ngày</option>
+            <option value="installment">Trả góp — lãi suất 0%</option>
+          </select>
+        </label>
+        <label id="term-field" hidden>Kỳ hạn trả góp
+          <select name="termMonths" id="term-months">
+            <option value="3">3 tháng</option>
+            <option value="6">6 tháng</option>
+            <option value="9">9 tháng</option>
+            <option value="12">12 tháng</option>
+          </select>
+        </label>
+        <p class="checkout-note">Hệ thống sẽ giữ hạn mức ví bằng giá trị đơn hàng. Đây là thanh toán mô phỏng, không kết nối ngân hàng/cổng thanh toán.</p>
+        <button class="primary-button checkout-submit" type="submit">Xác nhận đặt hàng</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal orders-modal" id="orders-dialog" aria-labelledby="orders-title">
+      <button class="modal-close" type="button" data-close="orders-dialog" aria-label="Đóng">×</button>
+      <div class="modal-kicker">LỊCH SỬ GIAO DỊCH</div>
+      <h2 id="orders-title">Đơn hàng của bạn</h2>
+      <div class="orders-list" id="orders-list"></div>
+    </dialog>
+
+    <dialog class="modal order-detail-modal" id="order-detail-dialog" aria-labelledby="order-detail-title">
+      <button class="modal-close" type="button" data-close="order-detail-dialog" aria-label="Đóng">×</button>
+      <div id="order-detail-content"></div>
+    </dialog>
+  </body>
+</html>
