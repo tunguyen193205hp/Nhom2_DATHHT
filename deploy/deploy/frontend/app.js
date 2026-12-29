@@ -80,6 +80,25 @@ function saveCart() {
   updateCartCount();
 }
 
+const productPhotos = Object.freeze({
+  "1": "/images/iphone-15.jpeg",
+  "2": "/images/galaxy-s24.jpeg",
+  "3": "/images/xiaomi-14t.webp",
+  "4": "/images/macbook-air-m2.webp",
+  "5": "/images/dell-inspiron-3520.jpeg",
+  "6": "/images/asus-vivobook-x1404.jpeg",
+  "7": "/images/ipad-10.png",
+  "8": "/images/galaxy-tab-s9-fe.jpeg",
+  "9": "/images/airpods-pro-2.jpeg",
+  "10": "/images/watch-se.jpeg",
+  "11": "/images/jbl-tune-520bt.png",
+  "12": "/images/mx-master-3s.png"
+});
+function thumbnail(item) {
+  const src = productPhotos[Number(item.productId)];
+  return src ? `<img class="thumb" src="${src}" alt="" width="46" height="46">` : '';
+}
+
 function productIcon(product) {
   const text = `${product.category} ${product.name}`.toLowerCase();
   if (text.includes('laptop') || text.includes('máy tính')) return '⌨';
@@ -92,7 +111,7 @@ function productIcon(product) {
 
 function productVisual(product, extraClass = '') {
   const tone = Number(product.productId) % 4;
-  const imageUrl = typeof product.imageUrl === 'string' ? product.imageUrl.trim() : '';
+  const imageUrl = productPhotos[Number(product.productId)] || (typeof product.imageUrl === 'string' ? product.imageUrl.trim() : '');
   let safeImageUrl = '';
   if (imageUrl) {
     try {
@@ -283,7 +302,7 @@ function renderCart() {
 
   items.innerHTML = state.cart.map((item) => `
     <div class="cart-row">
-      <div class="cart-product"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.brand || '')} · ${formatPrice(item.price)}</small></div>
+      <div class="cart-product">${thumbnail(item)}<strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.brand || '')} · ${formatPrice(item.price)}</small></div>
       <div class="quantity-control">
         <button type="button" data-cart-action="decrease" data-id="${item.productId}" aria-label="Giảm số lượng">−</button>
         <span>${item.quantity}</span>
@@ -357,7 +376,7 @@ function renderOrderDetail(order) {
     : order.plan ? `Trả góp · ${order.plan.termMonths} tháng · lãi suất ${Number(order.plan.monthlyRate)*100}%/tháng` : 'Thanh toán thường';
   const items = order.items.map((item) => `
     <div class="order-item-row">
-      <span>${escapeHtml(item.name)} <small>× ${Number(item.quantity)}</small></span>
+      <span>${thumbnail(item)}${escapeHtml(item.name)} <small>× ${Number(item.quantity)}</small></span>
       <strong>${formatPrice(Number(item.unitPrice) * Number(item.quantity))}</strong>
     </div>
   `).join('');
